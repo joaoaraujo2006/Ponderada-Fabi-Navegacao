@@ -21,6 +21,7 @@ setup(
     entry_points={
         'console_scripts': [
             'part1 = cg_solver.part1_navigator:main',
+            'part2 = cg_solver.part2_mapper:main',
         ],
     },
 )

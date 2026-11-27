@@ -89,7 +89,7 @@ class Part1Navigator(Node):
         for i, (direction, expected) in enumerate(zip(directions, path[1:]),
                                                   start=1):
             res = self.move(direction)
-            pos = tuple(res.robot_pos)
+            pos = tuple(int(v) for v in res.robot_pos)  # int8[2] -> ints
             if not res.success or pos != expected:
                 self.get_logger().error(
                     f'Passo {i} ({direction}) falhou: esperado {expected}, '

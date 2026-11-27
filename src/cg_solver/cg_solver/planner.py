@@ -9,6 +9,8 @@ Legenda das células:
     'f' -> livre
     'r' -> robô
     't' -> alvo
+    '?' -> desconhecida (só no mapa construído na Parte 2; tratada como
+           bloqueada pelo planejador)
 """
 
 from collections import deque
@@ -17,6 +19,8 @@ import heapq
 WALL = 'b'
 ROBOT = 'r'
 TARGET = 't'
+UNKNOWN = '?'
+BLOCKED = (WALL, UNKNOWN)
 
 # direção -> (delta_linha, delta_coluna)
 MOVES = {
@@ -49,7 +53,7 @@ def find(grid, value):
 def is_free(grid, pos):
     r, c = pos
     return (0 <= r < len(grid) and 0 <= c < len(grid[r])
-            and grid[r][c] != WALL)
+            and grid[r][c] not in BLOCKED)
 
 
 def neighbors(grid, pos):
@@ -142,7 +146,7 @@ def path_to_directions(path):
 def render(grid, path=()):
     """Desenho em texto do grid com o caminho marcado por '·'."""
     on_path = set(path)
-    chars = {WALL: '█', ROBOT: 'R', TARGET: 'T'}
+    chars = {WALL: '█', ROBOT: 'R', TARGET: 'T', UNKNOWN: '?'}
     lines = []
     for r, row in enumerate(grid):
         line = ''
